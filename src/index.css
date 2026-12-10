@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: 248 250 249;
+  --panel: 255 255 255;
+  --ink: 23 42 51;
+  --muted: 96 116 125;
+  --line: 221 230 227;
+}
+
+.dark {
+  --surface: 9 26 21;
+  --panel: 15 36 29;
+  --ink: 228 240 235;
+  --muted: 150 175 165;
+  --line: 32 62 52;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-surface text-ink font-sans antialiased;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition
+      focus:outline-none focus:ring-2 focus:ring-brand-400/60 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white hover:bg-brand-800 shadow-sm;
+  }
+  .btn-gold {
+    @apply btn bg-gold-500 text-brand-950 hover:bg-gold-600 shadow-sm;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-panel text-ink hover:border-brand-400;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-panel shadow-card p-5;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-panel px-4 py-2.5 text-sm outline-none transition
+      focus:border-brand-500 focus:ring-2 focus:ring-brand-400/30 placeholder:text-muted/70;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold;
+  }
+  .section-title {
+    @apply font-display text-xl font-extrabold text-ink sm:text-2xl;
+  }
+  .muted {
+    @apply text-sm text-muted;
+  }
+  .table-th {
+    @apply px-4 py-3 text-right text-xs font-extrabold text-white;
+  }
+  .table-td {
+    @apply px-4 py-3 text-sm;
+  }
+  .skeleton {
+    @apply animate-shimmer rounded-lg bg-gradient-to-l from-line/60 via-panel to-line/60 bg-[length:200%_100%];
+  }
+}
+
+::selection {
+  background: #aeeacb;
+  color: #04261b;
+}
