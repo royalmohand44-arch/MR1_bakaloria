@@ -65,6 +65,22 @@ export const projectUpdateSchema = z.object({
   generated_content: researchContentSchema.optional(),
 });
 
+export const redeemCodeSchema = z.object({
+  code: z.string().trim().min(4).max(40),
+  project_id: z.string().uuid().optional(),
+});
+
+export const activateSchema = z.object({
+  code: z.string().trim().min(4).max(40).optional(),
+});
+
+export const codeGenerateSchema = z.object({
+  kind: z.enum(["project", "package"]),
+  subject_id: z.string().uuid().nullish(),
+  count: z.number().int().min(1).max(50).optional(),
+  note: z.string().trim().max(200).optional(),
+});
+
 /** يتحقق من اكتمال الإجابات مقابل أسئلة الاستبيان */
 export function validateAnswers(
   questions: Array<{ code: string; is_required: boolean; field_type: string }>,

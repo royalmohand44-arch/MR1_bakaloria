@@ -152,3 +152,27 @@ export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   failed: "فاشلة",
   refunded: "مستردة",
 };
+
+export type CodeKind = "project" | "package";
+
+export interface ActivationCode {
+  id: string;
+  code: string;
+  kind: CodeKind;
+  subject_id: string | null;
+  subject_name?: string | null;
+  is_active: boolean;
+  redeemed_by: string | null;
+  redeemed_by_email?: string | null;
+  redeemed_at: string | null;
+  note: string;
+  created_at: string;
+}
+
+export interface CodeCreditInfo {
+  id: string;
+  subject_id: string | null;
+  subject_name: string | null;
+  consumed_at: string | null;
+  created_at: string;
+}

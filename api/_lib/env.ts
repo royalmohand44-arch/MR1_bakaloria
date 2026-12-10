@@ -13,7 +13,8 @@ export function getEnv(): ServerEnv {
   return {
     supabaseUrl: process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "",
     supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
-    geminiApiKey: process.env.GEMINI_API_KEY || "",
+    geminiApiKey:
+      process.env.GEMINI_API_KEY || process.env.GEMINI_SCRET_KEY || process.env.GEMINI_SECRET_KEY || process.env.GEMINI_KEY || "",
     geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
     paymentProvider: (process.env.PAYMENT_PROVIDER || "").toLowerCase(),
     paymentProviderSecret: process.env.PAYMENT_PROVIDER_SECRET || "",
@@ -33,5 +34,5 @@ export function missingSetup(): string[] {
 
 export function missingAiSetup(): string[] {
   const env = getEnv();
-  return env.geminiApiKey ? [] : ["GEMINI_API_KEY"];
+  return env.geminiApiKey ? [] : ["GEMINI_API_KEY (أو GEMINI_SCRET_KEY)"];
 }

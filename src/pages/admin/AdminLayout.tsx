@@ -8,6 +8,7 @@ const NAV = [
   ["/admin/subjects", "المواد والأسعار", "📚", false],
   ["/admin/questionnaires", "الاستبيانات", "📝", false],
   ["/admin/payments", "المدفوعات", "💳", false],
+  ["/admin/codes", "أكواد التفعيل", "🎟️", false],
   ["/admin/ai", "استهلاك الذكاء الاصطناعي", "🤖", false],
   ["/admin/settings", "إعدادات النظام", "⚙️", false],
 ] as const;
