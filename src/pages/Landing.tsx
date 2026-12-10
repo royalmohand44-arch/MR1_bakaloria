@@ -42,9 +42,11 @@ export default function Landing() {
   useEffect(() => {
     api<{ subjects: Subject[] }>("/api/subjects")
       .then((d) => setSubjects(d.subjects))
-      .catch(() => {
+      .catch((e) => {
         setSubjects([]);
-        setPricingNote("تُعرض الأسعار الفعلية عند تفعيل الخادم وقاعدة البيانات.");
+        setPricingNote(
+          `تعذر تحميل الأسعار (${e instanceof Error ? e.message : "خطأ غير معروف"}) — تُعرض الأسعار الفعلية عند تفعيل الخادم وقاعدة البيانات.`,
+        );
       });
   }, []);
 
