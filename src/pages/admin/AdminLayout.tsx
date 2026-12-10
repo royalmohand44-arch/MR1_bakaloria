@@ -44,6 +44,7 @@ export default function AdminLayout() {
           <p className="text-xs text-muted">مسجّل الدخول:</p>
           <p className="text-sm font-bold">{profile?.full_name || profile?.email}</p>
           <Link to="/app" className="btn-ghost w-full">مساحة الطالب</Link>
+          <Link to="/app" className="btn-ghost w-full text-center">مساحة الطالب</Link>
           <button className="btn-ghost w-full" onClick={() => void signOut()}>تسجيل الخروج</button>
         </div>
       </aside>
@@ -54,6 +55,7 @@ export default function AdminLayout() {
             <Logo size="sm" />
           </div>
           <div className="flex-1" />
+          <Link to="/app" className="btn-ghost text-xs">مساحة الطالب</Link>
           <span className="chip bg-gold-300/40 text-gold-600">لوحة الإدارة</span>
         </header>
         <main className="mx-auto max-w-5xl px-4 py-8">

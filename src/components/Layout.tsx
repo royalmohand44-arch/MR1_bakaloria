@@ -42,8 +42,9 @@ export function PublicLayout() {
             </button>
             {user ? (
               <>
-                <Link to={isAdmin ? "/admin" : "/app"} className="btn-primary hidden sm:inline-flex">
-                  {isAdmin ? "لوحة الإدارة" : "لوحة الطالب"}
+                <Link to={isAdmin ? "/admin" : "/app"} className="btn-primary">
+                  <span className="sm:hidden">{isAdmin ? "الإدارة" : "لوحتي"}</span>
+                  <span className="hidden sm:inline">{isAdmin ? "لوحة الإدارة" : "لوحة الطالب"}</span>
                 </Link>
                 <button
                   className="btn-ghost"
@@ -140,9 +141,10 @@ export function PublicLayout() {
 }
 
 export function AppLayout() {
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, isAdmin, signOut } = useAuth();
   const [theme, toggleTheme] = useTheme();
   const nav = useNavigate();
+  const [menu, setMenu] = useState(false);
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-panel/90 backdrop-blur">
@@ -165,6 +167,12 @@ export function AppLayout() {
             </NavLink>
           </nav>
           <div className="flex items-center gap-2">
+            {isAdmin && (
+              <Link to="/admin" className="btn-primary">
+                <span className="sm:hidden">الإدارة</span>
+                <span className="hidden sm:inline">لوحة الإدارة</span>
+              </Link>
+            )}
             <button onClick={toggleTheme} className="grid h-9 w-9 place-items-center rounded-xl border border-line" aria-label="الوضع الداكن">
               {theme === "dark" ? "☀️" : "🌙"}
             </button>
@@ -178,8 +186,26 @@ export function AppLayout() {
             >
               خروج
             </button>
+            <button className="grid h-9 w-9 place-items-center rounded-xl border border-line md:hidden" onClick={() => setMenu((m) => !m)} aria-label="القائمة">
+              ☰
+            </button>
           </div>
         </div>
+        {menu && (
+          <div className="border-t border-line px-4 py-2 md:hidden">
+            {[
+              ["/app", "الرئيسية"],
+              ["/app/subjects", "إنشاء بحث"],
+              ["/app/projects", "أبحاثي"],
+              ["/app/account", "حسابي"],
+              ...(isAdmin ? [["/admin", "لوحة الإدارة"]] : []),
+            ].map(([to, label]) => (
+              <Link key={to} to={to} className="block rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink" onClick={() => setMenu(false)}>
+                {label}
+              </Link>
+            ))}
+          </div>
+        )}
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <Outlet />
