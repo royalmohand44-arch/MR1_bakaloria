@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import { formatPrice } from "../lib/format";
 import { Alert, Button, Card, Spinner } from "../components/ui";
+import { whatsappLink } from "../lib/contact";
 import type { Subject } from "@shared/types";
 
 const FAQ = [
@@ -17,6 +18,10 @@ const FAQ = [
   {
     q: "هل بياناتي ومعلوماتي آمنة؟",
     a: "لا يستطيع أي شخص آخر الاطلاع على بياناتك أو أعمالك.",
+  },
+  {
+    q: "كيف أدفع؟",
+    a: "حوّل المبلغ على رقم التحويل 01013409819 ثم تواصل معنا عبر واتساب على 01228387319 لاستلام كود التفعيل.",
   },
 ];
 
@@ -131,6 +136,34 @@ export default function Landing() {
           <p className="mx-auto mt-3 max-w-2xl text-muted">
             سعر واضح لكل مادة — بدون اشتراكات شهرية.
           </p>
+          <div className="mx-auto mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
+            <Card>
+              <p className="text-sm font-bold text-muted">المادة الواحدة</p>
+              <p className="mt-2 font-display text-3xl font-extrabold text-brand-700">٥٠ ج.م</p>
+              <p className="mt-2 text-xs text-muted">أي مادة من المواد الأربع</p>
+            </Card>
+            <Card className="border-2 border-gold-300">
+              <span className="chip bg-gold-300/40 text-gold-600">عرض خاص</span>
+              <p className="mt-2 text-sm font-bold text-muted">المواد الأربعة معًا</p>
+              <p className="mt-2 font-display text-3xl font-extrabold text-brand-700">١٤٩ ج.م</p>
+              <p className="mt-2 text-xs text-muted">بدل ٢٠٠ ج.م</p>
+            </Card>
+          </div>
+          <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-line bg-surface p-5 text-right">
+            <p className="font-display font-extrabold">💳 طريقة الدفع</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              حوّل المبلغ على رقم التحويل: <b className="text-ink">01013409819</b> — ثم تواصل عبر واتساب
+              على <b className="text-ink">01228387319</b> لاستلام كود التفعيل.
+            </p>
+            <a
+              href={whatsappLink("مرحبًا، عايز أدفع واستلم كود التفعيل.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary mt-4 inline-flex items-center gap-2"
+            >
+              تواصل واتساب لاستلام الكود
+            </a>
+          </div>
           <div className="mt-8 flex justify-center">
             <Link to="/signup" className="btn-gold px-8 py-3 text-base">أنشئ حسابك وابدأ</Link>
           </div>

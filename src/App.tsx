@@ -23,6 +23,7 @@ const AdminStudents = lazy(() => import("./pages/admin/AdminStudents"));
 const AdminSubjects = lazy(() => import("./pages/admin/AdminSubjects"));
 const AdminQuestionnaires = lazy(() => import("./pages/admin/AdminQuestionnaires"));
 const AdminPayments = lazy(() => import("./pages/admin/AdminPayments"));
+const AdminCodes = lazy(() => import("./pages/admin/AdminCodes"));
 const AdminAiUsage = lazy(() => import("./pages/admin/AdminAiUsage"));
 const AdminSettings = lazy(() => import("./pages/admin/AdminSettings"));
 
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="subjects" element={<AdminSubjects />} />
           <Route path="questionnaires" element={<AdminQuestionnaires />} />
           <Route path="payments" element={<AdminPayments />} />
+          <Route path="codes" element={<AdminCodes />} />
           <Route path="ai" element={<AdminAiUsage />} />
           <Route path="settings" element={<AdminSettings />} />
         </Route>

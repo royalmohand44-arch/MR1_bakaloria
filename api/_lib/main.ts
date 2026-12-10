@@ -1,9 +1,13 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { matchRoute, notFoundJson } from "./_lib/router.js";
+import { matchRoute, notFoundJson } from "./router.js";
 
 /**
- * نقطة API الشاملة (catch-all) — دالة Serverless واحدة تخدم كل /api/*
- * (خطة Hobby تسمى بـ 12 دالة كحد أقصى).
+ * منطق نقطة API الشامل — تستخدمه ملفات الدوال الرفيعة في api/ لكل عمق مسار:
+ * - api/[a].ts (عمق 1)
+ * - api/[a]/[b].ts (عمق 2) — مثل /api/admin/stats
+ * - api/[a]/[b]/[c].ts (عمق 3) — مثل /api/projects/:id/answers
+ * - api/[a]/[b]/[c]/[d].ts (عمق 4) — مثل /api/admin/codes/:id/toggle
+ * (خطة Hobby: 12 دالة كحد أقصى — لذلك دالة واحدة للمنطق + شيمات رفيعة)
  */
 export default async function main(req: VercelRequest, res: VercelResponse): Promise<void> {
   const method = (req.method || "GET").toUpperCase();
@@ -17,9 +21,14 @@ export default async function main(req: VercelRequest, res: VercelResponse): Pro
     return;
   }
 
-  // نقطة canary داخلية (دون أي استيرادات) للتحقق من مسار الدالة
+  // Canary داخلي للتحقق من مسار الدالة (دون أي استيرادات)
   if (pathname === "/api/ping") {
     res.status(200).json({ pong: true, path: pathname, time: new Date().toISOString() });
+    return;
+  }
+  // Canary لمسار بعمقين — يثبت وصول المسارات المتعددة الأجزاء للدالة
+  if (pathname === "/api/diag/ping2") {
+    res.status(200).json({ pong: true, depth: 2, path: pathname, time: new Date().toISOString() });
     return;
   }
 

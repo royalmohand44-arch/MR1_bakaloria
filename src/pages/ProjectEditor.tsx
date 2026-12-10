@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, apiDownload, ApiClientError, paymentIdempotencyKey } from "../lib/api";
+import { api, apiDownload, ApiClientError } from "../lib/api";
+import { TRANSFER_NUMBER, whatsappLink } from "../lib/contact";
 import { formatDateTime, formatPrice, uid } from "../lib/format";
 import { Alert, Button, Card, Input, Modal, Select, Spinner, StatusBadge, Textarea } from "../components/ui";
 import type { EditorBlock, ResearchContent, ResearchSection, Subject } from "@shared/types";
@@ -16,7 +17,6 @@ interface ProjectFull {
   created_at: string;
   updated_at: string;
 }
-interface PaymentsStatus { payments: { provider: string; configured: boolean; notice: string } }
 
 type Tab = "answers" | "payment" | "editor" | "export";
 
@@ -28,7 +28,6 @@ export default function ProjectEditor() {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [tab, setTab] = useState<Tab>("answers");
-  const [payStatus, setPayStatus] = useState<PaymentsStatus["payments"] | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -45,7 +44,6 @@ export default function ProjectEditor() {
 
   useEffect(() => {
     void load();
-    api<PaymentsStatus>("/api/payments").then((d) => setPayStatus(d.payments)).catch(() => {});
   }, [load]);
 
   // متابعة حالة الإنشاء والدفع
@@ -119,7 +117,6 @@ export default function ProjectEditor() {
         <PaymentTab
           project={project}
           subject={subject}
-          payStatus={payStatus}
           busy={busy}
           setBusy={setBusy}
           setError={setError}
@@ -168,11 +165,10 @@ function AnswersTab({ project, subject }: { project: ProjectFull; subject: Subje
   );
 }
 
-/* ---------------- الدفع ---------------- */
+/* ---------------- الدفع والتفعيل بالكود ---------------- */
 function PaymentTab({
   project,
   subject,
-  payStatus,
   busy,
   setBusy,
   setError,
@@ -181,38 +177,60 @@ function PaymentTab({
 }: {
   project: ProjectFull;
   subject: Subject | null;
-  payStatus: PaymentsStatus["payments"] | null;
   busy: string | null;
   setBusy: (s: string | null) => void;
   setError: (s: string) => void;
   setInfo: (s: string) => void;
   reload: () => Promise<void>;
 }) {
-  const [payment, setPayment] = useState<{ redirectUrl: string | null; sandbox?: boolean } | null>(null);
+  const [code, setCode] = useState("");
+  const [credits, setCredits] = useState<number | null>(null);
 
-  const startPayment = async () => {
+  const loadCredits = useCallback(() => {
+    api<{ remaining: number }>("/api/codes/credits")
+      .then((d) => setCredits(d.remaining))
+      .catch(() => setCredits(0));
+  }, []);
+
+  useEffect(() => {
+    loadCredits();
+  }, [loadCredits, project.status]);
+
+  const redeemCode = async () => {
     setError("");
     setInfo("");
-    setBusy("pay");
+    if (!code.trim()) {
+      setError("أدخل كود التفعيل أولًا.");
+      return;
+    }
+    setBusy("redeem");
     try {
-      const d = await api<{ redirectUrl: string | null; sandbox?: boolean; reused?: boolean }>(
-        "/api/payments",
-        {
-          method: "POST",
-          body: { project_id: project.id, idempotency_key: paymentIdempotencyKey(project.id) },
-        },
-      );
-      setPayment(d);
-      if (d.redirectUrl) {
-        window.open(d.redirectUrl, "_blank", "noopener");
-      }
-      setInfo("تم إنشاء طلب الدفع. أكمل العملية عبر بوابة الدفع، ثم اضغط «تحققت من الدفع».");
+      const d = await api<{ activated: boolean; granted: number; kind: string }>("/api/codes/redeem", {
+        method: "POST",
+        body: { code: code.trim(), project_id: project.id },
+      });
+      setInfo(d.activated ? "تم تفعيل البحث بنجاح — يمكنك الإنشاء الآن." : "تمت إضافة الكود إلى رصيدك.");
+      setCode("");
+      await reload();
+      loadCredits();
     } catch (e) {
-      if (e instanceof ApiClientError && e.code === "PAYMENT_PROVIDER_NOT_CONFIGURED") {
-        setError(e.message);
-      } else {
-        setError(e instanceof ApiClientError ? e.message : "تعذر بدء الدفع.");
-      }
+      setError(e instanceof ApiClientError ? e.message : "تعذر تفعيل الكود.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const useCredit = async () => {
+    setError("");
+    setInfo("");
+    setBusy("credit");
+    try {
+      await api(`/api/projects/${project.id}/activate`, { method: "POST", body: {} });
+      setInfo("تم تفعيل البحث بنجاح — يمكنك الإنشاء الآن.");
+      await reload();
+      loadCredits();
+    } catch (e) {
+      setError(e instanceof ApiClientError ? e.message : "تعذر التفعيل.");
     } finally {
       setBusy(null);
     }
@@ -222,7 +240,7 @@ function PaymentTab({
 
   return (
     <Card className="space-y-5">
-      <h2 className="font-display text-lg font-extrabold">الدفع</h2>
+      <h2 className="font-display text-lg font-extrabold">الدفع والتفعيل</h2>
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4">
         <div>
           <p className="text-sm text-muted">سعر البحث — {subject?.name}</p>
@@ -234,46 +252,50 @@ function PaymentTab({
       </div>
 
       {!project.answers_complete && (
-        <Alert kind="warn">أكمل الاستبيان أولًا من تبويب الإجابات قبل الدفع.</Alert>
+        <Alert kind="warn">أكمل الاستبيان أولًا من تبويب الإجابات قبل التفعيل.</Alert>
       )}
 
-      {payStatus && !payStatus.configured && (
-        <Alert kind="warn">
-          <strong>الدفع غير مُفعّل:</strong> {payStatus.notice}
-          <br />
-          لن يتم إنشاء أي بحث مدفوع قبل تفعيل بوابة الدفع والتحقق الفعلي من العمليات على الخادم.
-        </Alert>
-      )}
-
-      {payment?.sandbox && (
-        <Alert kind="info">🧪 بيئة تجريبية — لا يتم خصم أي مبلغ فعلًا.</Alert>
-      )}
-
-      <div className="flex flex-wrap gap-3">
-        {!paid && (
-          <Button
-            onClick={() => void startPayment()}
-            loading={busy === "pay"}
-            disabled={!project.answers_complete || (payStatus !== null && !payStatus.configured)}
-          >
-            💳 ادفع وإنشاء الطلب
-          </Button>
-        )}
-        <Button
-          variant="ghost"
-          onClick={async () => {
-            await reload();
-            setInfo("تم تحديث حالة الدفع من الخادم.");
-          }}
+      <div className="rounded-2xl border border-line bg-surface p-4">
+        <p className="font-display font-extrabold">💳 طريقة الدفع</p>
+        <ol className="mt-2 list-decimal space-y-1 pr-5 text-sm leading-relaxed text-muted">
+          <li>حوّل المبلغ على رقم التحويل: <b className="text-ink">{TRANSFER_NUMBER}</b></li>
+          <li>تواصل عبر واتساب لاستلام كود التفعيل</li>
+          <li>أدخل الكود هنا — ويُفعَّل البحث فورًا</li>
+        </ol>
+        <a
+          href={whatsappLink("مرحبًا، عايز أدفع واستلم كود التفعيل.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-ghost mt-3 inline-flex items-center gap-2"
         >
-          تحققت من الدفع
-        </Button>
-        {paid && <Link to="#editor" onClick={() => setInfo("انتقل إلى تبويب المحرر لإنشاء/تعديل البحث.")} className="btn-ghost">انتقل للإنشاء والتحرير ←</Link>}
+          💬 تواصل واتساب
+        </a>
       </div>
 
+      {!paid && project.answers_complete && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-end gap-3">
+            <div className="min-w-[220px] flex-1">
+              <Input label="كود التفعيل" value={code} onChange={(e) => setCode(e.target.value)} placeholder="MR1-XXXXXXXXXX" />
+            </div>
+            <Button onClick={() => void redeemCode()} loading={busy === "redeem"}>تفعيل الكود</Button>
+          </div>
+          {(credits ?? 0) > 0 && (
+            <Button variant="ghost" onClick={() => void useCredit()} loading={busy === "credit"}>
+              استخدام رصيدي ({credits} متاح)
+            </Button>
+          )}
+        </div>
+      )}
+
+      {paid && (
+        <Link to="#editor" onClick={() => setInfo("انتقل إلى تبويب المحرر لإنشاء/تعديل البحث.")} className="btn-ghost">
+          انتقل للإنشاء والتحرير ←
+        </Link>
+      )}
+
       <p className="text-xs leading-relaxed text-muted">
-        الأمان: حالة الدفع تُحدَّث عبر Webhook موثوق من بوابة الدفع فقط، ولا يمكن تأكيدها يدويًا من المتصفح.
-        لا نخزين أي بيانات بطاقات بنكية.
+        لا يُفعَّل أي بحث إلا بكود تفعيل صالح صادر من الإدارة بعد التحويل. لا نخزين أي بيانات بطاقات بنكية.
       </p>
     </Card>
   );
