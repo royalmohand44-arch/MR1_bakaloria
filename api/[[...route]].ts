@@ -17,6 +17,12 @@ export default async function main(req: VercelRequest, res: VercelResponse): Pro
     return;
   }
 
+  // نقطة canary داخلية (دون أي استيرادات) للتحقق من مسار الدالة
+  if (pathname === "/api/ping") {
+    res.status(200).json({ pong: true, path: pathname, time: new Date().toISOString() });
+    return;
+  }
+
   const matched = matchRoute(method, pathname);
   if (!matched) {
     res.status(404).json(notFoundJson());

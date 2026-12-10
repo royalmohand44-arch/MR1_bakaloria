@@ -38,7 +38,21 @@ export async function api<T = unknown>(
       signal: controller.signal,
     });
     const text = await res.text();
-    const data = text ? JSON.parse(text) : {};
+    let data: unknown = {};
+    if (text) {
+      try {
+        data = JSON.parse(text);
+      } catch {
+        // استجابة غير JSON (صفحة خطأ/حماية) — لا نعتبرها انهيار شبكة
+        throw new ApiClientError(
+          res.status,
+          "BAD_RESPONSE",
+          res.redirected
+            ? "تم تحويل الطلب إلى صفحة تسجيل دخول — الحماية مفعّلة على النشر. استخدم النطاق الرئيسي للموقع."
+            : `الخادم أعاد استجابة غير صالحة (${res.status}).`,
+        );
+      }
+    }
     if (!res.ok) {
       const err = (data as { error?: { code?: string; message?: string } }).error;
       throw new ApiClientError(
