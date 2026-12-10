@@ -41,7 +41,7 @@ export default function Subjects() {
       <div>
         <h1 className="font-display text-2xl font-extrabold sm:text-3xl">اختر مادة البحث</h1>
         <p className="mt-2 text-muted">
-          أربع مواد فقط — كل مادة لها استبيانها الثابت. اختر المادة التي ينتمي إليها مشروعك البحثي.
+          أربعة مواد فقط. اختر المادة التي ينتمي إليها مشروعك البحثي.
         </p>
       </div>
 
@@ -81,7 +81,7 @@ export default function Subjects() {
       )}
 
       <Alert kind="info">
-        💡 يمكنك الإجابة عن الاستبيان وحفظه على مراحل، ثم إتمام الدفع عند الاكتمال. لا يُنشأ البحث المدفوع قبل التحقق من الدفع على الخادم.
+        💡 اختر مادتك للمتابعة.
       </Alert>
     </div>
   );

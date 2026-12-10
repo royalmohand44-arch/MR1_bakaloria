@@ -27,7 +27,6 @@ export function PublicLayout() {
             <Logo />
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
-            <NavLink to="/#how" className="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">كيف تعمل</NavLink>
             <NavLink to="/#subjects" className="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">المواد</NavLink>
             <NavLink to="/#pricing" className="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">الأسعار</NavLink>
             <NavLink to="/#faq" className="rounded-lg px-3 py-2 text-sm font-bold text-muted hover:text-ink">الأسئلة الشائعة</NavLink>
@@ -69,7 +68,6 @@ export function PublicLayout() {
         {menu && (
           <div className="border-t border-line px-4 py-2 md:hidden">
             {[
-              ["#how", "كيف تعمل"],
               ["#subjects", "المواد"],
               ["#pricing", "الأسعار"],
               ["#faq", "الأسئلة الشائعة"],
@@ -94,13 +92,12 @@ export function PublicLayout() {
           <div>
             <Logo size="sm" />
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              منصة تعليمية تساعد طلاب تانية بكالوريا على إعداد مشروعات البحث بحوثًا منظمة، بأسئلة ثابتة وكتابة يراجعها الطالب بنفسه.
+              منصة MR1 لطلاب تانية بكالوريا.
             </p>
           </div>
           <div>
             <h4 className="mb-3 font-display font-extrabold">روابط</h4>
             <ul className="space-y-2 text-sm text-muted">
-              <li><a href="/#how" className="hover:text-ink">كيف تعمل المنصة</a></li>
               <li><a href="/#subjects" className="hover:text-ink">المواد الأربع</a></li>
               <li><a href="/#faq" className="hover:text-ink">الأسئلة الشائعة</a></li>
             </ul>

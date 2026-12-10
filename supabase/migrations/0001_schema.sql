@@ -42,7 +42,8 @@ create table public.subjects (
   currency text not null default 'EGP',
   is_active boolean not null default true,
   language text not null default 'ar' check (language in ('ar', 'en')),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 
 -- ---------- الاستبيانات (أسئلة ثابتة) ----------
