@@ -9,6 +9,7 @@ export type HandlerFn = (req: VercelRequest, res: VercelResponse) => Promise<voi
 type Loader = () => Promise<{ default: HandlerFn }>;
 
 const routes: Record<string, Loader> = {
+  "GET /api/ping": () => import("../ping"),
   "GET /api/health": () => import("../_handlers/health"),
   "GET /api/subjects": () => import("../_handlers/subjects"),
   "GET /api/questionnaires/:slug": () => import("../_handlers/questionnaire"),
