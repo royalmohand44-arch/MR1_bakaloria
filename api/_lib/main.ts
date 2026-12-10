@@ -3,7 +3,7 @@ import { matchRoute, notFoundJson } from "./router.js";
 
 /**
  * منطق نقطة API الشامل — تستخدمه ملفات الدوال الرفيعة في api/ لكل عمق مسار:
- * - api/[...route].ts (عمق 1)
+ * - api/[a].ts (عمق 1)
  * - api/[a]/[b].ts (عمق 2) — مثل /api/admin/stats
  * - api/[a]/[b]/[c].ts (عمق 3) — مثل /api/projects/:id/answers
  * - api/[a]/[b]/[c]/[d].ts (عمق 4) — مثل /api/admin/codes/:id/toggle
