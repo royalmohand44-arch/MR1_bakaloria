@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ApiError } from "./http";
-import type { Answers, ProjectStatus, ResearchContent } from "../../shared/types";
+import { ApiError } from "./http.js";
+import type { Answers, ProjectStatus, ResearchContent } from "../../shared/types.js";
 
 export interface ProjectRow {
   id: string;

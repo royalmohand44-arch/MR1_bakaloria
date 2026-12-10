@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { matchRoute, notFoundJson } from "./_lib/router";
+import { matchRoute, notFoundJson } from "./_lib/router.js";
 
 /**
  * نقطة API الشاملة (catch-all) — دالة Serverless واحدة تخدم كل /api/*

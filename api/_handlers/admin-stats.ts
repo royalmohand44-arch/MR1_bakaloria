@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail } from "../_lib/http";
-import { supabaseAdmin, requireAdmin, audit } from "../_lib/supabaseAdmin";
+import { handler, ok, fail } from "../_lib/http.js";
+import { supabaseAdmin, requireAdmin, audit } from "../_lib/supabaseAdmin.js";
 
 export default handler(async (req: VercelRequest, res: VercelResponse) => {
   const { user } = await requireAdmin(req.headers.authorization);

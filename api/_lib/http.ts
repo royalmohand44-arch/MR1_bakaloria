@@ -10,7 +10,7 @@ export class ApiError extends Error {
   }
 }
 
-export { rateLimit } from "./ratelimit";
+export { rateLimit } from "./ratelimit.js";
 
 export function json(res: VercelResponse, status: number, data: unknown): void {
   res.status(status).json(data);

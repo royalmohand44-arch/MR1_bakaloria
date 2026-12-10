@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
-import { getEnv, missingSetup } from "./env";
-import { ApiError } from "./http";
+import { getEnv, missingSetup } from "./env.js";
+import { ApiError } from "./http.js";
 
 let adminClient: SupabaseClient | null = null;
 

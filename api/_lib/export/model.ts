@@ -1,4 +1,4 @@
-import type { ResearchContent } from "../../../shared/types";
+import type { ResearchContent } from "../../../shared/types.js";
 
 export interface ExportCover {
   title: string;

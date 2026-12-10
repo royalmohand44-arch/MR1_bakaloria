@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, methodGuard, rateLimit, getClientIp, ApiError } from "../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
-import { createProjectSchema } from "../../shared/validation";
+import { handler, ok, fail, methodGuard, rateLimit, getClientIp, ApiError } from "../_lib/http.js";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin.js";
+import { createProjectSchema } from "../../shared/validation.js";
 
 /** قائمة أبحاث الطالب + إنشاء مشروع جديد (مسودة) */
 export default handler(async (req: VercelRequest, res: VercelResponse) => {

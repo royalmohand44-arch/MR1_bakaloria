@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, fail, ApiError } from "../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
-import { getOwnedProject } from "../_lib/project";
-import { exportDocx } from "../_lib/export/exportDocx";
-import { exportPdf } from "../_lib/export/exportPdf";
-import type { ExportInput } from "../_lib/export/model";
+import { handler, fail, ApiError } from "../_lib/http.js";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin.js";
+import { getOwnedProject } from "../_lib/project.js";
+import { exportDocx } from "../_lib/export/exportDocx.js";
+import { exportPdf } from "../_lib/export/exportPdf.js";
+import type { ExportInput } from "../_lib/export/model.js";
 
 /** تصدير البحث فعليًا كملف PDF أو DOCX */
 export default handler(async (req: VercelRequest, res: VercelResponse) => {

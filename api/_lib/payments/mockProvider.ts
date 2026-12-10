@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
-import type { CreateOrderInput, CreateOrderResult, PaymentProvider, WebhookVerification } from "./types";
-import { ApiError } from "../http";
-import { getEnv } from "../env";
+import type { CreateOrderInput, CreateOrderResult, PaymentProvider, WebhookVerification } from "./types.js";
+import { ApiError } from "../http.js";
+import { getEnv } from "../env.js";
 
 /**
  * مزود تجريبي للتطوير المحلي فقط — لا يعمل في الإنتاج إطلاقًا.

@@ -1,6 +1,6 @@
-import { getEnv, missingAiSetup } from "./env";
-import { ApiError } from "./http";
-import type { Answers, Lang, QuestionnaireQuestion, ResearchContent } from "../../shared/types";
+import { getEnv, missingAiSetup } from "./env.js";
+import { ApiError } from "./http.js";
+import type { Answers, Lang, QuestionnaireQuestion, ResearchContent } from "../../shared/types.js";
 
 export interface GenerateInput {
   subjectName: string;

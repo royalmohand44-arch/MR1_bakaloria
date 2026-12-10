@@ -6,7 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { matchRoute, notFoundJson } from "../api/_lib/router";
+import { matchRoute, notFoundJson } from "../api/_lib/router.js";
 
 // تحميل .env محليًا (tsx لا يحمّله تلقائيًا) — لا يُستخدم في الإنتاج (Vercel يدير البيئة)
 const envPath = path.resolve(process.cwd(), ".env");

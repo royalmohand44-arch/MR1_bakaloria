@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, ApiError } from "../_lib/http";
-import { supabaseAdmin, requireAdmin, audit } from "../_lib/supabaseAdmin";
+import { handler, ok, fail, ApiError } from "../_lib/http.js";
+import { supabaseAdmin, requireAdmin, audit } from "../_lib/supabaseAdmin.js";
 import { z } from "zod";
 
 const updateSchema = z.object({

@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail } from "../_lib/http";
-import { supabaseAdmin, requireAdmin } from "../_lib/supabaseAdmin";
+import { handler, ok, fail } from "../_lib/http.js";
+import { supabaseAdmin, requireAdmin } from "../_lib/supabaseAdmin.js";
 
 /**
  * عرض الاستبيانات المعتمدة وأسئلها (الأسئلة ثابتة — لا تُولَّد بالذكاء الاصطناعي).

@@ -11,8 +11,8 @@ import {
   Paragraph,
   TextRun,
 } from "docx";
-import type { ExportInput } from "./model";
-import { GRADE_LABEL, PLATFORM_NAME } from "./model";
+import type { ExportInput } from "./model.js";
+import { GRADE_LABEL, PLATFORM_NAME } from "./model.js";
 
 function para(text: string, opts: { bold?: boolean; size?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType]; rtl?: boolean; after?: number } = {}): Paragraph {
   return new Paragraph({

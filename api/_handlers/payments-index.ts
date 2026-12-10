@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, methodGuard, rateLimit, getClientIp, ApiError } from "../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
-import { getOwnedProject, hasPaidPayment } from "../_lib/project";
-import { getPaymentProvider, paymentProviderStatus } from "../_lib/payments";
-import { paymentCreateSchema } from "../../shared/validation";
+import { handler, ok, fail, methodGuard, rateLimit, getClientIp, ApiError } from "../_lib/http.js";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin.js";
+import { getOwnedProject, hasPaidPayment } from "../_lib/project.js";
+import { getPaymentProvider, paymentProviderStatus } from "../_lib/payments/index.js";
+import { paymentCreateSchema } from "../../shared/validation.js";
 
 /**
  * إنشاء طلب دفع:

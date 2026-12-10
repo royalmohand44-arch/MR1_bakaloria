@@ -1,5 +1,5 @@
-import type { CreateOrderInput, CreateOrderResult, PaymentProvider, WebhookVerification } from "./types";
-import { ApiError } from "../http";
+import type { CreateOrderInput, CreateOrderResult, PaymentProvider, WebhookVerification } from "./types.js";
+import { ApiError } from "../http.js";
 
 /**
  * المزود الافتراضي: الدفع غير مُفعّل.

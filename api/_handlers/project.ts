@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, methodGuard, ApiError } from "../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
-import { getOwnedProject } from "../_lib/project";
-import { projectUpdateSchema } from "../../shared/validation";
+import { handler, ok, fail, methodGuard, ApiError } from "../_lib/http.js";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin.js";
+import { getOwnedProject } from "../_lib/project.js";
+import { projectUpdateSchema } from "../../shared/validation.js";
 
 /** تفاصيل مشروع / تعديل (العنوان ومحتوى المحرر) / حذف مسودة */
 export default handler(async (req: VercelRequest, res: VercelResponse) => {

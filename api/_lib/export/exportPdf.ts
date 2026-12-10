@@ -5,9 +5,9 @@
 import PDFDocument from "pdfkit";
 import fs from "node:fs";
 import path from "node:path";
-import { visualLine, wrapRtl } from "../arabic";
-import type { ExportInput } from "./model";
-import { GRADE_LABEL, PLATFORM_NAME } from "./model";
+import { visualLine, wrapRtl } from "../arabic.js";
+import type { ExportInput } from "./model.js";
+import { GRADE_LABEL, PLATFORM_NAME } from "./model.js";
 
 const GREEN = "#0C6846";
 const GOLD = "#B8841A";

@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, rateLimit, ApiError } from "../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
-import { getOwnedProject, hasPaidPayment } from "../_lib/project";
-import { generateResearch } from "../_lib/gemini";
-import type { Answers, QuestionnaireQuestion } from "../../shared/types";
+import { handler, ok, fail, rateLimit, ApiError } from "../_lib/http.js";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin.js";
+import { getOwnedProject, hasPaidPayment } from "../_lib/project.js";
+import { generateResearch } from "../_lib/gemini.js";
+import type { Answers, QuestionnaireQuestion } from "../../shared/types.js";
 
 /**
  * إنشاء البحث بـ Gemini:

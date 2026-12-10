@@ -1,8 +1,8 @@
-import type { PaymentProvider } from "./types";
-import { NullPaymentProvider } from "./nullProvider";
-import { MockPaymentProvider } from "./mockProvider";
+import type { PaymentProvider } from "./types.js";
+import { NullPaymentProvider } from "./nullProvider.js";
+import { MockPaymentProvider } from "./mockProvider.js";
 
-export * from "./types";
+export * from "./types.js";
 
 const nullProvider = new NullPaymentProvider();
 const mockProvider = new MockPaymentProvider();

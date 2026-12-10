@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, ApiError } from "../_lib/http";
-import { supabaseAdmin } from "../_lib/supabaseAdmin";
-import { getPaymentProvider } from "../_lib/payments";
+import { handler, ok, fail, ApiError } from "../_lib/http.js";
+import { supabaseAdmin } from "../_lib/supabaseAdmin.js";
+import { getPaymentProvider } from "../_lib/payments/index.js";
 
 /**
  * Webhook موثوق من بوابة الدفع:
