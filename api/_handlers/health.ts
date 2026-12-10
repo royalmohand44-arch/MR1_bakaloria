@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok } from "./_lib/http";
-import { missingSetup, missingAiSetup, getEnv } from "./_lib/env";
-import { paymentProviderStatus } from "./_lib/payments";
+import { handler, ok } from "../_lib/http";
+import { missingSetup, missingAiSetup, getEnv } from "../_lib/env";
+import { paymentProviderStatus } from "../_lib/payments";
 
 export default handler(async (_req: VercelRequest, res: VercelResponse) => {
   const pay = paymentProviderStatus();

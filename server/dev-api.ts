@@ -6,6 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { matchRoute, notFoundJson } from "../api/_lib/router";
 
 // تحميل .env محليًا (tsx لا يحمّله تلقائيًا) — لا يُستخدم في الإنتاج (Vercel يدير البيئة)
 const envPath = path.resolve(process.cwd(), ".env");
@@ -16,65 +17,6 @@ if (fs.existsSync(envPath)) {
       process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
     }
   }
-}
-
-const handlers: Record<string, () => Promise<{ default: (req: VercelRequest, res: VercelResponse) => Promise<void> | void }>> = {
-  "GET /api/health": () => import("../api/health"),
-  "GET /api/subjects": () => import("../api/subjects"),
-  "GET /api/questionnaires/:slug": () => import("../api/questionnaires/[slug]"),
-  "GET /api/projects": () => import("../api/projects/index"),
-  "POST /api/projects": () => import("../api/projects/index"),
-  "GET /api/projects/:id": () => import("../api/projects/[id]/index"),
-  "PATCH /api/projects/:id": () => import("../api/projects/[id]/index"),
-  "DELETE /api/projects/:id": () => import("../api/projects/[id]/index"),
-  "PUT /api/projects/:id/answers": () => import("../api/projects/[id]/answers"),
-  "POST /api/projects/:id/generate": () => import("../api/projects/[id]/generate"),
-  "GET /api/projects/:id/revisions": () => import("../api/projects/[id]/revisions"),
-  "POST /api/projects/:id/revisions": () => import("../api/projects/[id]/revisions"),
-  "GET /api/projects/:id/export": () => import("../api/projects/[id]/export"),
-  "GET /api/payments": () => import("../api/payments/index"),
-  "POST /api/payments": () => import("../api/payments/index"),
-  "POST /api/payments/webhook": () => import("../api/payments/webhook"),
-  "GET /api/payments/:id": () => import("../api/payments/[id]/index"),
-  "GET /api/admin/stats": () => import("../api/admin/stats"),
-  "GET /api/admin/students": () => import("../api/admin/students"),
-  "POST /api/admin/students": () => import("../api/admin/students"),
-  "GET /api/admin/subjects": () => import("../api/admin/subjects"),
-  "PATCH /api/admin/subjects": () => import("../api/admin/subjects"),
-  "GET /api/admin/questionnaires": () => import("../api/admin/questionnaires"),
-  "GET /api/admin/payments": () => import("../api/admin/payments"),
-  "POST /api/admin/payments": () => import("../api/admin/payments"),
-  "GET /api/admin/ai-usage": () => import("../api/admin/ai-usage"),
-  "GET /api/admin/settings": () => import("../api/admin/settings"),
-  "PUT /api/admin/settings": () => import("../api/admin/settings"),
-};
-
-interface Matched {
-  loader: () => Promise<{ default: (req: VercelRequest, res: VercelResponse) => Promise<void> | void }>;
-  params: Record<string, string>;
-}
-
-function match(method: string, pathname: string): Matched | null {
-  const exact = handlers[`${method} ${pathname}`];
-  if (exact) return { loader: exact, params: {} };
-  for (const key of Object.keys(handlers)) {
-    const [m, pattern] = key.split(" ");
-    if (m !== method) continue;
-    const patternParts = pattern.split("/").filter(Boolean);
-    const pathParts = pathname.split("/").filter(Boolean);
-    if (patternParts.length !== pathParts.length) continue;
-    const params: Record<string, string> = {};
-    let okMatch = true;
-    for (let i = 0; i < patternParts.length; i++) {
-      if (patternParts[i].startsWith(":")) params[patternParts[i].slice(1)] = decodeURIComponent(pathParts[i]);
-      else if (patternParts[i] !== pathParts[i]) {
-        okMatch = false;
-        break;
-      }
-    }
-    if (okMatch) return { loader: handlers[key], params };
-  }
-  return null;
 }
 
 const server = http.createServer((nodeReq, nodeRes) => {
@@ -104,20 +46,19 @@ const server = http.createServer((nodeReq, nodeRes) => {
       }
     }
 
-    const found = match(method, url.pathname);
+    const found = matchRoute(method, url.pathname);
     if (!found) {
       nodeRes.writeHead(404, { "Content-Type": "application/json" });
-      nodeRes.end(JSON.stringify({ error: { code: "NOT_FOUND", message: "المسار غير موجود." } }));
+      nodeRes.end(JSON.stringify(notFoundJson()));
       return;
     }
 
     const req = nodeReq as unknown as VercelRequest;
-    req.query = Object.fromEntries(url.searchParams.entries()) as Record<string, string>;
-    Object.assign(req.query, found.params);
+    req.query = { ...Object.fromEntries(url.searchParams.entries()), ...found.params } as Record<string, string>;
     req.body = parsedBody;
     (req as unknown as { rawBody?: string }).rawBody = rawBody;
 
-    const res = nodeRes as unknown as VercelResponse & { status: (code: number) => VercelResponse };
+    const res = nodeRes as unknown as VercelResponse;
     (res as unknown as { status: (code: number) => unknown }).status = (code: number) => {
       nodeRes.statusCode = code;
       return res;

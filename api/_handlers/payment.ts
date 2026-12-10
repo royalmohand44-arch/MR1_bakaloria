@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, methodGuard, ApiError } from "../../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../../_lib/supabaseAdmin";
+import { handler, ok, fail, methodGuard, ApiError } from "../_lib/http";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
 
 /** حالة عملية دفع — الطالب يرى عملياته فقط */
 export default handler(async (req: VercelRequest, res: VercelResponse) => {

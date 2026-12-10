@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, methodGuard, ApiError } from "../../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../../_lib/supabaseAdmin";
-import { getOwnedProject, hasPaidPayment } from "../../_lib/project";
-import { answersSchema, validateAnswers } from "../../../shared/validation";
+import { handler, ok, fail, methodGuard, ApiError } from "../_lib/http";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
+import { getOwnedProject, hasPaidPayment } from "../_lib/project";
+import { answersSchema, validateAnswers } from "../../shared/validation";
 
 /**
  * حفظ إجابات الاستبيان (Autosave):

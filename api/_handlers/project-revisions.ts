@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { handler, ok, fail, methodGuard, ApiError } from "../../_lib/http";
-import { supabaseAdmin, requireUser, requireProfile } from "../../_lib/supabaseAdmin";
-import { getOwnedProject } from "../../_lib/project";
-import { researchContentSchema } from "../../../shared/validation";
+import { handler, ok, fail, methodGuard, ApiError } from "../_lib/http";
+import { supabaseAdmin, requireUser, requireProfile } from "../_lib/supabaseAdmin";
+import { getOwnedProject } from "../_lib/project";
+import { researchContentSchema } from "../../shared/validation";
 
 /**
  * نسخ المحرر: يُنشئ الخادم نسخة عند كل حفظ رئيسي،
